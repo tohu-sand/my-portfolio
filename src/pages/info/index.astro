@@ -1,6 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
-import InfoTimelineItem from "../../components/InfoTimelineItem.astro";
+import InfoListItem from "../../components/InfoListItem.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getTodayJST, groupByYearDesc } from "../../utils/date";
 import { isPublishedInfo } from "../../utils/info";
@@ -21,19 +21,13 @@ const today = getTodayJST();
       <p class="mt-1 text-sm text-stone-400">{pageDescription}</p>
     </div>
 
-    <div class="space-y-12">
+    <div class="space-y-10">
       {infosByYear.map(([year, entries]) => (
         <section aria-labelledby={`info-year-${year}`}>
-          <h3
-            id={`info-year-${year}`}
-            class="mb-6 flex items-center gap-4 text-sm font-semibold tracking-widest text-stone-400"
-          >
-            <span>{year}</span>
-            <span class="h-px flex-1 bg-stone-700"></span>
-          </h3>
-          <ol class="list-none">
+          <h3 id={`info-year-${year}`} class="mb-4 text-xl font-semibold text-stone-100">{year}</h3>
+          <ol class="list-none space-y-4">
             {entries.map((e: CollectionEntry<"info">) => (
-              <InfoTimelineItem entry={e} id={e.id} today={today} />
+              <InfoListItem entry={e} id={e.id} today={today} />
             ))}
           </ol>
         </section>

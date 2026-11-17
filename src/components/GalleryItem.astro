@@ -6,9 +6,10 @@ import { getGalleryKind, getGalleryKindLabel, type GalleryKind } from "../utils/
 interface Props {
   entry: CollectionEntry<"gallery">;
   priority?: boolean;
+  eager?: boolean;
 }
 
-const { entry, priority = false } = Astro.props;
+const { entry, priority = false, eager = priority } = Astro.props;
 const { data } = entry;
 const dateStr = formatDateJP(data.date);
 const kind = getGalleryKind(data);
@@ -19,14 +20,14 @@ const accentClass: Record<GalleryKind, string> = {
   comic: "border-(--accent-2)",
 };
 ---
-<figure class="group h-full">
-  <a href={`/gallery/${entry.id}/`} class="flex h-full flex-col rounded-xl border border-stone-700 overflow-hidden bg-stone-800 shadow-sm transition-shadow hover:shadow-lg shadow-stone-900/50 hover:shadow-stone-900/70">
+<a href={`/gallery/${entry.id}/`} class="group block h-full rounded-xl border border-stone-700 overflow-hidden bg-stone-800 shadow-sm transition-shadow hover:shadow-lg shadow-stone-900/50 hover:shadow-stone-900/70">
+  <figure class="flex h-full flex-col">
     <div class="relative h-48 overflow-hidden">
       <img
         src={data.thumbnail}
         alt={data.title}
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-        loading={priority ? "eager" : "lazy"}
+        class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+        loading={eager ? "eager" : "lazy"}
         fetchpriority={priority ? "high" : undefined}
         decoding="async"
       />
@@ -38,5 +39,5 @@ const accentClass: Record<GalleryKind, string> = {
         {dateStr}・{kindLabel}
       </time>
     </figcaption>
-  </a>
-</figure>
+  </figure>
+</a>

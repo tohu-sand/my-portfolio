@@ -1,0 +1,27 @@
+---
+import { getDatePartsUTC } from "../utils/date";
+
+interface Props {
+  date: Date;
+  category: string;
+  showYear?: boolean;
+}
+
+const { date, category, showYear = false } = Astro.props;
+const parts = getDatePartsUTC(date);
+
+const accentClass: Record<string, string> = {
+  Event: "border-(--accent)",
+  Publication: "border-(--accent-2)",
+};
+---
+{/* スマホはカード上部の帯、sm以上は左の列 */}
+<div class={`flex items-center gap-2 border-b-4 px-4 py-2 sm:shrink-0 sm:flex-col sm:items-start sm:gap-1 sm:border-b-0 sm:border-r-4 sm:py-4 ${showYear ? "sm:w-44" : "sm:w-32"} ${accentClass[category] ?? "border-stone-600"}`}>
+  <time datetime={parts.iso} class="flex items-baseline whitespace-nowrap leading-7">
+    <span class="sr-only">{parts.year}年{parts.month}月{parts.day}日（{parts.weekday}）</span>
+    {showYear && <span aria-hidden="true" class="text-sm tabular-nums text-stone-400">{parts.year}/</span>}
+    <span aria-hidden="true" class="text-xl font-bold tabular-nums text-stone-100">{parts.month}/{parts.day}</span>
+    <span aria-hidden="true" class="ml-1 text-xs text-stone-400">({parts.weekday})</span>
+  </time>
+  <slot />
+</div>

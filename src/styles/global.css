@@ -9,3 +9,20 @@
 @theme {
   --font-display: 'Noto Sans JP Variable', 'Noto Sans JP', sans-serif;
 }
+
+@layer base {
+  /* 見出しは文節で折り返し、各行の長さを揃える（行数を切り詰めるものは除く） */
+  @supports (word-break: auto-phrase) {
+    :is(h1, h2, h3, h4, h5, h6):not([class*="line-clamp"]) {
+      word-break: auto-phrase;
+      text-wrap: balance;
+    }
+  }
+}
+
+/* ページ遷移をクロスフェードにする */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

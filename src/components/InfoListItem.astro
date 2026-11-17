@@ -1,0 +1,53 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import { getEventStatus, hasDateStatus, type EventStatus } from "../utils/info";
+import InfoDate from "./InfoDate.astro";
+import InfoStatusBadge from "./InfoStatusBadge.astro";
+import InfoLink from "./InfoLink.astro";
+
+interface Props {
+  entry: CollectionEntry<"info">;
+  id?: string;
+  today: Date;
+}
+
+const { entry, id, today } = Astro.props;
+const { data } = entry;
+const status: EventStatus | null =
+  hasDateStatus(data.category) ? getEventStatus(data.date, today) : null;
+const hasBody = (entry.body ?? "").trim().length > 0;
+const rendered = hasBody ? await render(entry) : null;
+const Content = rendered?.Content;
+---
+{/* data-categoryでアクセント色が変わる */}
+<li id={id} data-category={data.category} class="group scroll-mt-24">
+  {/* /info/#idで開いたときは枠で示す */}
+  <article class="flex flex-col overflow-hidden rounded-xl border border-stone-700 bg-stone-800 group-target:border-(--accent) sm:flex-row">
+    <InfoDate date={data.date} category={data.category}>
+      {status && <InfoStatusBadge status={status} category={data.category} />}
+    </InfoDate>
+
+    <div class="min-w-0 flex-1 p-4">
+      <h4 class="text-lg font-semibold text-stone-100">{data.title}</h4>
+      <p class="mt-1 text-sm text-stone-400">
+        {[data.category, data.location].filter(Boolean).join("・")}
+      </p>
+
+      {hasBody && Content ? (
+        <div class="mt-3 text-sm leading-relaxed text-stone-300 [&_p]:m-0 [&_a]:font-medium [&_a]:text-(--accent) [&_a:hover]:underline">
+          <Content />
+        </div>
+      ) : (
+        data.description && (
+          <p class="mt-3 text-sm leading-relaxed text-stone-300">{data.description}</p>
+        )
+      )}
+
+      {data.url && (
+        <p class="mt-2">
+          <InfoLink url={data.url} />
+        </p>
+      )}
+    </div>
+  </article>
+</li>

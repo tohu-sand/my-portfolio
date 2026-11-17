@@ -46,7 +46,10 @@ const blogPostsStructuredData = {
   <script type="application/ld+json" set:html={serializeJsonLd(blogPostsStructuredData)}></script>
   
   <h1 class="text-2xl font-bold mb-6 text-stone-100">Blog</h1>
+  {/* 1行目は遅延読み込みしない */}
   <div class="grid md:grid-cols-2 gap-6">
-    {sortedPosts.map((p: CollectionEntry<'posts'>) => <PostCard entry={p} />)}
+    {sortedPosts.map((p: CollectionEntry<'posts'>, index: number) => (
+      <PostCard entry={p} priority={index === 0} eager={index < 2} />
+    ))}
   </div>
 </BaseLayout>
