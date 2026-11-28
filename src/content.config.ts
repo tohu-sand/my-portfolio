@@ -74,6 +74,14 @@ const info = defineCollection({
     location: z.string().optional(),
     url: z.url().optional(),
     description: z.string().optional(),
+    // width/heightは画像の実寸（px）
+    circleCut: z
+      .object({
+        src: z.string(),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+      })
+      .optional(),
   }),
 });
 
