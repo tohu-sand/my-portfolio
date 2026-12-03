@@ -13,7 +13,9 @@ const socials = [
   { href: "https://bsky.app/profile/tohu-sand.com", icon: "simple-icons:bluesky", label: "Bluesky" },
   { href: "https://twitter.com/tohu_sand", icon: "simple-icons:twitter", label: "Twitter" },
 ];
-const socialLinkClass = "text-stone-100 hover:text-stone-400 transition-colors";
+const socialLinkClass = "text-stone-100 hover:text-(--accent) transition-colors";
+const logoClass = "relative mt-[5px] forced-color-adjust-none forced-colors:bg-stone-900";
+const logoHoverClass = "absolute inset-0 bg-(--accent) opacity-0 transition-opacity group-hover:opacity-100 mask-[url(/logo.svg)] mask-contain mask-no-repeat";
 
 const currentPath = Astro.url.pathname;
 const isActive = (href: string) => {
@@ -28,7 +30,7 @@ const ariaCurrent = (href: string) =>
 <header class="bg-stone-900 shadow-md border-b border-(--accent)">
   <div class="container mx-auto p-4">
     <div class="flex items-center justify-between">
-      <a href="/" class="flex items-center space-x-2 md:hidden">
+      <a href="/" class="group flex items-center space-x-2 md:hidden">
         <img
           src="/favicon.svg"
           alt=""
@@ -37,11 +39,21 @@ const ariaCurrent = (href: string) =>
           decoding="async"
           class="w-8 h-8"
         />
-        <span class="font-bold text-stone-100">hasamiyacco</span>
+        <span class={logoClass}>
+          <img
+            src="/logo.svg"
+            alt="hasamiyacco"
+            width="95"
+            height="17"
+            decoding="async"
+            class="transition-opacity group-hover:opacity-0"
+          />
+          <span class={logoHoverClass}></span>
+        </span>
       </a>
 
       <nav aria-label="メイン" class="space-x-6 hidden md:flex md:items-center">
-        <a href="/" class="flex items-center space-x-2">
+        <a href="/" class="group flex items-center space-x-2">
           <img
             src="/favicon.svg"
             alt=""
@@ -50,7 +62,17 @@ const ariaCurrent = (href: string) =>
             decoding="async"
             class="w-8 h-8"
           />
-          <span class="font-bold text-stone-100">hasamiyacco</span>
+          <span class={logoClass}>
+            <img
+              src="/logo.svg"
+              alt="hasamiyacco"
+              width="95"
+              height="17"
+              decoding="async"
+              class="transition-opacity group-hover:opacity-0"
+            />
+            <span class={logoHoverClass}></span>
+          </span>
         </a>
         {links.map(({ href, label }) => (
           <a
