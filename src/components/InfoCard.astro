@@ -14,7 +14,7 @@ const rendered = hasBody ? await render(entry) : null;
 const Content = rendered?.Content;
 ---
 {/* data-categoryでアクセント色が変わる */}
-<article data-category={data.category} class="relative flex flex-col overflow-hidden rounded-xl border border-stone-700 bg-stone-800 transition-colors hover:border-(--accent)/50 sm:flex-row">
+<article data-category={data.category} class="relative flex flex-col overflow-hidden rounded-sm border border-stone-700 bg-stone-800 transition-colors hover:border-(--accent)/50 sm:flex-row">
   <InfoDate date={data.date} category={data.category} showYear />
 
   <div class="min-w-0 flex-1 p-4">

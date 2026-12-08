@@ -125,7 +125,7 @@ const structuredData = kind === "comic"
             src={mediumImageUrl}
             alt={data.title}
             {...mediumSize}
-            class="w-full h-auto rounded-lg hover:opacity-90 transition-opacity duration-200"
+            class="w-full h-auto rounded-sm"
             fetchpriority="high"
             decoding="async"
           />
@@ -146,7 +146,7 @@ const structuredData = kind === "comic"
           {data.tags.map((t: string) => (
             <a
               href={`/gallery/?tag=${encodeURIComponent(t)}`}
-              class="inline-block ml-1 px-2 py-0.5 bg-stone-700 text-stone-200 rounded-sm no-underline hover:bg-stone-600 transition-colors"
+              class="inline-block ml-1 px-2 py-0.5 bg-stone-700 text-stone-200! rounded-sm no-underline hover:bg-stone-600 transition-colors"
             >{t}</a>
           ))}
         </>
@@ -159,7 +159,7 @@ const structuredData = kind === "comic"
         {prevArtwork ? (
           <a
             href={`/gallery/${prevArtwork.id}/`}
-            class="group relative flex items-center space-x-3 text-stone-400 hover:text-(--accent) transition-colors after:absolute after:-inset-3"
+            class="group relative flex items-center space-x-3 text-stone-400! no-underline hover:text-(--accent)! transition-colors after:absolute after:-inset-3"
           >
             <svg class="w-5 h-5 motion-safe:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -173,7 +173,7 @@ const structuredData = kind === "comic"
         {nextArtwork ? (
           <a 
             href={`/gallery/${nextArtwork.id}/`}
-            class="group relative flex items-center space-x-3 text-stone-400 hover:text-(--accent) transition-colors after:absolute after:-inset-3"
+            class="group relative flex items-center space-x-3 text-stone-400! no-underline hover:text-(--accent)! transition-colors after:absolute after:-inset-3"
           >
             <span class="text-sm">次の作品</span>
             <svg class="w-5 h-5 motion-safe:group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

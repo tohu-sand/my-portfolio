@@ -9,14 +9,9 @@ interface Props {
 const { status, category } = Astro.props;
 
 const label = getStatusLabel(category, status);
-
-const classes =
-  status === "past"
-    ? "bg-stone-700 text-stone-300"
-    : "bg-(--accent) text-(--accent-contrast)";
 ---
 {label && (
-  <span class={`rounded-sm px-1.5 py-0.5 text-xs font-medium ${classes}`}>
+  <span class="rounded-sm bg-(--accent) px-1.5 py-0.5 text-xs font-medium text-(--accent-contrast)">
     {label}
   </span>
 )}

@@ -22,7 +22,7 @@ const Content = rendered?.Content;
 {/* data-categoryでアクセント色が変わる */}
 <li id={id} data-category={data.category} class="group scroll-mt-24">
   {/* /info/#idで開いたときは枠で示す */}
-  <article class="flex flex-col overflow-hidden rounded-xl border border-stone-700 bg-stone-800 group-target:border-(--accent) sm:flex-row">
+  <article class="flex flex-col overflow-hidden rounded-sm border border-stone-700 bg-stone-800 group-target:border-(--accent) sm:flex-row">
     <InfoDate date={data.date} category={data.category}>
       {status && <InfoStatusBadge status={status} category={data.category} />}
     </InfoDate>

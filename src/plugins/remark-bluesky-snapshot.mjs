@@ -139,7 +139,7 @@ function renderImages(images) {
     .map((image) => {
       const size =
         image.width && image.height ? ` width="${image.width}" height="${image.height}"` : "";
-      return `<img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}"${size} class="m-0 w-full rounded-lg border border-stone-700" loading="lazy" decoding="async" />`;
+      return `<img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}"${size} class="m-0 w-full rounded-sm border border-stone-700" loading="lazy" decoding="async" />`;
     })
     .join("");
   const cols = images.length > 1 ? " grid-cols-2" : "";
@@ -152,7 +152,7 @@ function renderCard(snapshot) {
     ? `<img src="${escapeHtml(snapshot.author.avatar)}" alt="" width="40" height="40" class="m-0 h-10 w-10 shrink-0 rounded-full" loading="lazy" decoding="async" />`
     : "";
   return (
-    `<figure class="bluesky-snapshot not-prose my-6 max-w-xl rounded-xl border border-stone-700 bg-stone-900 p-4 shadow-xs">` +
+    `<figure class="bluesky-snapshot not-prose my-6 max-w-xl rounded-sm border border-stone-700 bg-stone-900 p-4">` +
     `<div class="flex items-center gap-3">` +
     avatar +
     `<div class="min-w-0 leading-tight">` +

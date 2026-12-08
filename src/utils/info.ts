@@ -16,8 +16,8 @@ export function hasDateStatus(category: string): boolean {
 }
 
 const STATUS_LABELS: Record<string, Partial<Record<EventStatus, string>>> = {
-  Event: { upcoming: "開催予定", today: "本日開催", past: "終了" },
-  // Publicationに「終了」は出さない
+  // 過去の分にラベルは出さない
+  Event: { upcoming: "開催予定", today: "本日開催" },
   Publication: { upcoming: "発売予定", today: "本日発売" },
 };
 
