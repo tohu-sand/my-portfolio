@@ -15,6 +15,20 @@ const today = getTodayJST();
   title="hasamiyacco | お知らせ"
   description={pageDescription}
 >
+  {/* /info/#idで来たときは、先頭が表示されてから該当のお知らせまでスクロールする。リロードと戻る・進むでは何もしない */}
+  <script is:inline slot="head">
+    (() => {
+      const hash = location.hash;
+      const nav = performance.getEntriesByType("navigation")[0];
+      if (hash.length < 2 || nav?.type !== "navigate") return;
+      history.replaceState(history.state, "", location.pathname + location.search);
+      const parsed = new Promise((resolve) => addEventListener("DOMContentLoaded", resolve, { once: true }));
+      const shown = "onpagereveal" in window
+        ? new Promise((resolve) => addEventListener("pagereveal", (e) => resolve(e.viewTransition?.finished), { once: true }))
+        : null;
+      Promise.all([parsed, shown]).catch(() => {}).then(() => location.replace(hash));
+    })();
+  </script>
   <div class="mx-auto max-w-3xl">
     <div class="mb-8">
       <h1 class="text-2xl font-bold text-stone-100">Information</h1>
