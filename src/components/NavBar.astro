@@ -53,7 +53,7 @@ const ariaCurrent = (href: string) =>
       </a>
 
       <nav aria-label="メイン" class="space-x-6 hidden md:flex md:items-center">
-        <a href="/" class="group flex items-center space-x-2">
+        <a href="/" aria-current={ariaCurrent("/")} class="group flex items-center space-x-2">
           <img
             src="/favicon.svg"
             alt=""
@@ -74,7 +74,7 @@ const ariaCurrent = (href: string) =>
             <span class={logoHoverClass}></span>
           </span>
         </a>
-        {links.map(({ href, label }) => (
+        {links.filter(({ href }) => href !== "/").map(({ href, label }) => (
           <a
             href={href}
             aria-current={ariaCurrent(href)}
